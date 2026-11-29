@@ -1755,18 +1755,18 @@
     "U116": "Made in Axmol",
     "U029": "Hub",
     "U031": {
-      "value": "Axmol Hub | エンジン・プロジェクト・ビルドと組み込みコーディングエージェント",
+      "value": "Axmol Hub | エンジン・プロジェクト・ビルドと組み込み AI コーディングエージェント",
       "context": "html > head > title"
     },
     "U032": {
-      "value": "Axmol Hub は Axmol のエンジン、プロジェクト、ビルドツールチェーンを管理し、コードを読んで編集し、ビルドが通るまで実行する汎用コーディングエージェントを備えています。",
+      "value": "Axmol Hub は Axmol のエンジン、プロジェクト、ビルドツールチェーンを管理し、コードを読んで編集し、ビルドが通るまで実行する汎用 AI コーディングエージェントを備えています。",
       "context": "html > head > meta [content]"
     },
     "U033": {
       "value": "Axmol Hub"
     },
     "U034": {
-      "value": "Axmol のワークベンチ — エンジン、プロジェクト、ビルドツールチェーンを任せられ、汎用コーディングエージェントも標準搭載。",
+      "value": "Axmol のワークベンチ — エンジン、プロジェクト、ビルドツールチェーンを任せられ、汎用 AI コーディングエージェントも標準搭載。",
       "context": "html > head > meta[property=og:description] [content]"
     },
     "U035": {
@@ -1784,7 +1784,7 @@
       "value": "Axmol Hub"
     },
     "U039": {
-      "value": "Axmol のワークベンチ — エンジン、プロジェクト、ビルドツールチェーンと、汎用コーディングエージェントを標準搭載しています。",
+      "value": "Axmol のワークベンチ — エンジン、プロジェクト、ビルドツールチェーンと、汎用 AI コーディングエージェントを標準搭載しています。",
       "context": "html > body > main > header > p.hero-lead"
     },
     "U040": {

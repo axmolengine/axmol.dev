@@ -1755,11 +1755,11 @@
     "U116": "Made in Axmol",
     "U029": "Hub",
     "U031": {
-      "value": "Axmol Hub | Engines, projects, builds and a built-in coding agent",
+      "value": "Axmol Hub | Engines, projects, builds and a built-in AI coding agent",
       "context": "html > head > title"
     },
     "U032": {
-      "value": "Axmol Hub manages Axmol engines, projects and build toolchains, and ships with a general-purpose coding agent that reads your code, edits it and runs the build.",
+      "value": "Axmol Hub manages Axmol engines, projects and build toolchains, and ships with a general-purpose AI coding agent that reads your code, edits it and runs the build.",
       "context": "html > head > meta [content]"
     },
     "U033": {
@@ -1767,7 +1767,7 @@
       "context": "html > head > meta[property=og:title] [content]"
     },
     "U034": {
-      "value": "The Axmol workbench - engines, projects, and build toolchains managed for you, with a general-purpose coding agent built in.",
+      "value": "The Axmol workbench - engines, projects, and build toolchains managed for you, with a general-purpose AI coding agent built in.",
       "context": "html > head > meta[property=og:description] [content]"
     },
     "U035": {
@@ -1787,7 +1787,7 @@
       "context": "html > body > main > header > h1"
     },
     "U039": {
-      "value": "The Axmol workbench - engines, projects, and build toolchains, with a general-purpose coding agent built in.",
+      "value": "The Axmol workbench - engines, projects, and build toolchains, with a general-purpose AI coding agent built in.",
       "context": "html > body > main > header > p.hero-lead"
     },
     "U040": {

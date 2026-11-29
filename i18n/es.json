@@ -1755,18 +1755,18 @@
     "U116": "Made in Axmol",
     "U029": "Hub",
     "U031": {
-      "value": "Axmol Hub | Motores, proyectos, compilaciones y un agente de código integrado",
+      "value": "Axmol Hub | Motores, proyectos, compilaciones y un agente de código integrado con AI",
       "context": "html > head > title"
     },
     "U032": {
-      "value": "Axmol Hub gestiona los motores, proyectos y toolchains de Axmol e incluye un agente de código de propósito general que lee tu código, lo edita y ejecuta la compilación.",
+      "value": "Axmol Hub gestiona los motores, proyectos y toolchains de Axmol e incluye un agente de código con AI de propósito general que lee tu código, lo edita y ejecuta la compilación.",
       "context": "html > head > meta [content]"
     },
     "U033": {
       "value": "Axmol Hub"
     },
     "U034": {
-      "value": "El workbench de Axmol: motores, proyectos y toolchains que la app gestiona por ti, con un agente de código de propósito general integrado.",
+      "value": "El workbench de Axmol: motores, proyectos y toolchains que la app gestiona por ti, con un agente de código con AI de propósito general integrado.",
       "context": "html > head > meta[property=og:description] [content]"
     },
     "U035": {
@@ -1784,7 +1784,7 @@
       "value": "Axmol Hub"
     },
     "U039": {
-      "value": "El workbench de Axmol: motores, proyectos y toolchains, con un agente de código de propósito general integrado.",
+      "value": "El workbench de Axmol: motores, proyectos y toolchains, con un agente de código con AI de propósito general integrado.",
       "context": "html > body > main > header > p.hero-lead"
     },
     "U040": {
