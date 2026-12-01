@@ -1221,7 +1221,7 @@
       "context": "html > body.sponsor-page > main#main-content > section.section-panel > div.container > p.sponsorship-recognition-notice"
     },
     "P127": {
-      "value": "oss@simdsoft.com",
+      "value": "support@simdsoft.com",
       "context": "html > body.sponsor-page > main#main-content > section.section-panel > div.container > p.sponsorship-recognition-notice > a"
     },
     "P114": {
@@ -1553,7 +1553,7 @@
       "context": "html > body.sponsor-page > main#main-content > section#faq > div.container > div#faqAccordion > div.accordion-item > div#faqCollapse2 > div.accordion-body"
     },
     "P033": {
-      "value": "oss@simdsoft.com",
+      "value": "support@simdsoft.com",
       "context": "html > body.sponsor-page > main#main-content > section#faq > div.container > div#faqAccordion > div.accordion-item > div#faqAccordion > div#faqCollapse2 > div.accordion-body > a"
     },
     "P025": {
