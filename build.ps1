@@ -3,6 +3,8 @@ param(
   $wasm_artifact_dir = $null,
   $min_doc_ver = '2.5'
 )
+. (Join-Path $PSScriptRoot 'hub-release.ps1')
+
 if ($wasm_artifact_dir) {
   $wasm_artifact_dir = (Resolve-Path $wasm_artifact_dir).Path
 }
@@ -71,11 +73,12 @@ Write-Host "Latest Axmol Hub version: v$hub_version"
 # Match complete installer names, not update packages or .sha256 sidecars.
 $hub_sizes = @{}
 $hub_tag = $latest_hub_release_uri.Segments[-1]
+$hub_mac_extension = Get-HubMacInstallerExtension $hub_version
 $hub_installers = @{
   "axmol-hub-$hub_version-win-x64.exe" = 'windows-x64'
   "axmol-hub-$hub_version-win-arm64.exe" = 'windows-arm64'
-  "axmol-hub-$hub_version-osx-arm64.pkg" = 'macos-arm64'
-  "axmol-hub-$hub_version-osx-x64.pkg" = 'macos-x64'
+  "axmol-hub-$hub_version-osx-arm64$hub_mac_extension" = 'macos-arm64'
+  "axmol-hub-$hub_version-osx-x64$hub_mac_extension" = 'macos-x64'
   'axmol-hub-linux-x64.AppImage' = 'linux-x64'
   'axmol-hub-linux-arm64.AppImage' = 'linux-arm64'
 }

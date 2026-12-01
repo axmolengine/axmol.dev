@@ -12,6 +12,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'hub-release.ps1')
 $siteRoot = $PSScriptRoot
 $outputRoot = [System.IO.Path]::GetFullPath($OutputPath)
 $locales = @('en', 'zh', 'ja', 'es', 'ru')
@@ -52,6 +53,7 @@ $hubVersion = $HubVersion
 if ($hubVersion -notmatch '^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$') {
   throw "Invalid Axmol Hub version: '$hubVersion'."
 }
+$hubMacInstallerExtension = Get-HubMacInstallerExtension $hubVersion
 
 function Get-ResourceValue($resource, [string]$path) {
   $value = $resource
@@ -144,6 +146,8 @@ foreach ($locale in $locales) {
           $replacement = $latestLtsUrl
         } elseif ($key -eq 'latestVersion') {
           $replacement = [System.Net.WebUtility]::HtmlEncode($latestLtsVersion)
+        } elseif ($key -eq 'hubMacInstallerExtension') {
+          $replacement = $hubMacInstallerExtension
         } elseif ($key -match '^hubSize\.(.+)$') {
           $size = $HubSizes[$Matches[1]]
           $replacement = if ($size) {
