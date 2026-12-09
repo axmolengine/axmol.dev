@@ -1,7 +1,8 @@
 param(
   $axmol_src = $null,
   $wasm_artifact_dir = $null,
-  $min_doc_ver = '2.5'
+  $min_doc_ver = '2.5',
+  $hub_model_defaults = $null
 )
 . (Join-Path $PSScriptRoot 'hub-release.ps1')
 
@@ -117,6 +118,13 @@ $release_index = Join-Path $site_dist 'versions/index.json'
 & (Join-Path $PSScriptRoot 'gen-verlist.ps1') -OutputPath $release_index
 
 & (Join-Path $PSScriptRoot 'render-i18n.ps1') -OutputPath $site_dist -ReleaseIndex $release_index -HubVersion $hub_version -HubSizes $hub_sizes
+
+# The Hub repository owns this file. Publish it verbatim at the URL used by the desktop client.
+if ($hub_model_defaults) {
+  $hub_manifests_dir = Join-Path $site_dist 'hub/manifests'
+  mkdirs $hub_manifests_dir
+  Copy-Item -LiteralPath $hub_model_defaults -Destination (Join-Path $hub_manifests_dir 'custom-model-defaults.json') -Force -ErrorAction Stop
+}
 
 # step.2 build docs to main site manual
 if ($axmol_src) {

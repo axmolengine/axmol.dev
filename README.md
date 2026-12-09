@@ -12,12 +12,14 @@ To render or preview changes to localized copy or page templates, run `./build.p
 
 1. The workflow `build.yml` is triggered by any of the following:
    - A push to this repository.  
-   - Completion of the WebAssembly build in `axmolengine/axmol`.  
+   - Completion of the WebAssembly build in `axmolengine/axmol`.
+   - A dispatch from `axmolengine/axmol-hub` after its release workflow or when `manifests/custom-model-defaults.json` changes on `master`.
    - Manual execution by a user.
 
 2. The CI pipeline:
    - Merges the pages in this repository.  
    - Downloads WebAssembly artifacts from `axmolengine/axmol` into the `dist` directory.
+   - Downloads only `manifests/custom-model-defaults.json` from `axmolengine/axmol-hub` and publishes it verbatim at `dist/hub/manifests/custom-model-defaults.json`. Update the file in the Hub repository, not here; no Hub app release is needed.
 
 3. The CI pipeline pushes the `dist` contents to the `axmol-pages` branch of the repository `axmolengine/axmol.dev.dist`.
 

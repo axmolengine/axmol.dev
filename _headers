@@ -9,6 +9,10 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300, must-revalidate
 
+# Hub model defaults can change independently of Hub releases.
+/hub/manifests/custom-model-defaults.json
+  Cache-Control: public, max-age=300, must-revalidate
+
 # JSON Schema contract artifact; versioned filename, safe to cache longer.
 /versions/schema/*.json
   Access-Control-Allow-Origin: *

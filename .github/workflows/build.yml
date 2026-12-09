@@ -53,6 +53,14 @@ jobs:
         path: tmp/wasm
         repo: axmolengine/axmol
     
+    - name: Download the Hub model defaults
+      shell: pwsh
+      run: |
+        Invoke-WebRequest `
+          -Uri 'https://raw.githubusercontent.com/axmolengine/axmol-hub/master/manifests/custom-model-defaults.json' `
+          -OutFile (Join-Path $env:RUNNER_TEMP 'custom-model-defaults.json') `
+          -TimeoutSec 30 -MaximumRetryCount 2 -RetryIntervalSec 2 -ErrorAction Stop
+
     - name: Build HTML site
       shell: pwsh
       run: |
@@ -61,13 +69,17 @@ jobs:
         git -C tmp/axmol-src checkout dev
         $min_doc_ver = '${{ github.event.inputs.min_doc_ver }}'
         if (!$min_doc_ver) { $min_doc_ver = '${{ env.DEFAULT_MIN_DOC_VER }}'}
-        ./build.ps1 tmp/axmol-src tmp/wasm -min_doc_ver $min_doc_ver
+        $hubDefaults = Join-Path $env:RUNNER_TEMP 'custom-model-defaults.json'
+        ./build.ps1 tmp/axmol-src tmp/wasm -min_doc_ver $min_doc_ver -hub_model_defaults $hubDefaults
 
-    # dist is force-orphaned onto the publish branch, so a silently missing registry
-    # would delete it from the live site. Fail before publishing instead.
-    - name: Verify version registry
+    # dist replaces the published tree, so fail rather than silently removing metadata from the live site.
+    - name: Verify published metadata
       shell: pwsh
       run: |
+        $hubDefaults = './dist/hub/manifests/custom-model-defaults.json'
+        if (!(Test-Path -LiteralPath $hubDefaults -PathType Leaf)) { throw 'Published Hub model defaults missing' }
+        $sourceHash = (Get-FileHash -LiteralPath (Join-Path $env:RUNNER_TEMP 'custom-model-defaults.json')).Hash
+        if ((Get-FileHash -LiteralPath $hubDefaults).Hash -ne $sourceHash) { throw 'Published Hub model defaults differ from the Hub source' }
         if (!(Test-Path ./dist/versions/index.json -PathType Leaf)) { throw 'dist/versions/index.json missing' }
         $registry = Get-Content ./dist/versions/index.json -Raw | ConvertFrom-Json
         if (!@($registry.versions).Count) { throw 'dist/versions/index.json has no versions' }
