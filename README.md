@@ -20,6 +20,7 @@ To render or preview changes to localized copy or page templates, run `./build.p
    - Merges the pages in this repository.  
    - Downloads WebAssembly artifacts from `axmolengine/axmol` into the `dist` directory.
    - Downloads only `manifests/custom-model-defaults.json` from `axmolengine/axmol-hub` and publishes it verbatim at `dist/hub/manifests/custom-model-defaults.json`. Update the file in the Hub repository, not here; no Hub app release is needed.
+   - Checks out `docs/guide/` and `docs/images/` from the latest `axmolengine/axmol-hub` release tag (or the manual `hub_docs_ref` input) and builds the bilingual user guide into `dist/hub/docs/` and `dist/zh/hub/docs/` when `docs/guide/build.ps1` is present.
 
 3. The CI pipeline pushes the `dist` contents to the `axmol-pages` branch of the repository `axmolengine/axmol.dev.dist`.
 

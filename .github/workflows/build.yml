@@ -30,6 +30,10 @@ on:
         default: '2.7'
         # Input has to be provided for the workflow to run
         required: true
+      hub_docs_ref:
+        description: 'Optional axmol-hub git ref for User Guide docs (default: latest Hub release tag)'
+        default: ''
+        required: false
 env:
   DEFAULT_MIN_DOC_VER: '2.7'
 jobs:
@@ -72,9 +76,71 @@ jobs:
         $hubDefaults = Join-Path $env:RUNNER_TEMP 'custom-model-defaults.json'
         ./build.ps1 tmp/axmol-src tmp/wasm -min_doc_ver $min_doc_ver -hub_model_defaults $hubDefaults
 
+    - name: Set up Python for Hub user guide
+      uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+
+    - name: Build Hub user guide
+      id: hub_docs
+      shell: pwsh
+      env:
+        HUB_DOCS_REF: ${{ github.event.inputs.hub_docs_ref }}
+      run: |
+        $manualRef = ($env:HUB_DOCS_REF ?? '').Trim()
+        if ($manualRef) {
+          $ref = $manualRef
+        } else {
+          $hubHtml = Get-Content ./dist/hub/index.html -Raw
+          $hubVersionMatch = [regex]::Match($hubHtml, 'Current version:\s*v(?<version>[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)')
+          if (!$hubVersionMatch.Success) { throw 'Hub page is missing its baked current version' }
+          $ref = "v$($hubVersionMatch.Groups['version'].Value)"
+        }
+
+        $checkout = Join-Path $env:RUNNER_TEMP 'axmol-hub-docs-src'
+        if (Test-Path -LiteralPath $checkout) { Remove-Item -LiteralPath $checkout -Recurse -Force }
+        New-Item -ItemType Directory -Path $checkout -Force | Out-Null
+        git -C $checkout init
+        if ($LASTEXITCODE -ne 0) { throw 'Failed to init git repo for Hub user guide' }
+        git -C $checkout remote add origin https://github.com/axmolengine/axmol-hub.git
+        if ($LASTEXITCODE -ne 0) { throw 'Failed to add origin remote for Hub user guide' }
+        git -C $checkout sparse-checkout set docs/guide docs/images
+        if ($LASTEXITCODE -ne 0) { throw "Failed to configure sparse checkout for axmol-hub at ref '$ref'" }
+        git -C $checkout fetch --depth 1 --filter=blob:none origin $ref
+        if ($LASTEXITCODE -ne 0) { throw "Failed to fetch axmol-hub ref '$ref'" }
+        git -C $checkout checkout FETCH_HEAD
+        if ($LASTEXITCODE -ne 0) { throw "Failed to checkout docs/guide from axmol-hub at ref '$ref'" }
+
+        $buildScript = Join-Path $checkout 'docs/guide/build.ps1'
+        if (!(Test-Path -LiteralPath $buildScript -PathType Leaf)) {
+          if ($manualRef) {
+            throw "Ref '$ref' does not contain docs/guide/build.ps1"
+          }
+          Write-Host "Skipping Hub user guide: ref '$ref' does not contain docs/guide/build.ps1 yet."
+          "built=false" >> $env:GITHUB_OUTPUT
+          "ref=$ref" >> $env:GITHUB_OUTPUT
+          return
+        }
+
+        $venv = Join-Path $env:RUNNER_TEMP 'hub-docs-venv'
+        if (Test-Path -LiteralPath $venv) { Remove-Item -LiteralPath $venv -Recurse -Force }
+        python3 -m venv $venv
+        if ($LASTEXITCODE -ne 0) { throw 'Failed to create Python venv for Hub user guide' }
+        $pip = Join-Path $venv 'bin/pip'
+        $zensical = Join-Path $venv 'bin/zensical'
+        & $pip install -r (Join-Path $checkout 'docs/guide/requirements.txt')
+        if ($LASTEXITCODE -ne 0) { throw 'Failed to install Zensical requirements' }
+        & $buildScript -Out ./dist -Zensical $zensical
+        if ($LASTEXITCODE -ne 0) { throw "Hub user guide build failed for ref '$ref'" }
+
+        "built=true" >> $env:GITHUB_OUTPUT
+        "ref=$ref" >> $env:GITHUB_OUTPUT
+
     # dist replaces the published tree, so fail rather than silently removing metadata from the live site.
     - name: Verify published metadata
       shell: pwsh
+      env:
+        HUB_DOCS_BUILT: ${{ steps.hub_docs.outputs.built }}
       run: |
         $hubDefaults = './dist/hub/manifests/custom-model-defaults.json'
         if (!(Test-Path -LiteralPath $hubDefaults -PathType Leaf)) { throw 'Published Hub model defaults missing' }
@@ -108,6 +174,13 @@ jobs:
           if ($content.Contains('{version}') -or $content -match '\{\{release:') { throw "$($html.FullName) has unresolved tokens" }
         }
         if (Test-Path ./dist/assets/js/latest-stable.js) { throw 'latest-stable.js should no longer be published' }
+        if ($env:HUB_DOCS_BUILT -eq 'true') {
+          foreach ($rel in @('./dist/hub/docs/index.html', './dist/zh/hub/docs/index.html')) {
+            if (!(Test-Path -LiteralPath $rel -PathType Leaf) -or (Get-Item -LiteralPath $rel).Length -eq 0) {
+              throw "Published Hub user guide entry missing or empty: $rel"
+            }
+          }
+        }
         Write-Host "Registry ok: Axmol $latest ($(@($registry.versions).Count) versions), Hub v$hubVersion, baked into site pages"
     
     # Commit html site pages to repo: axmolengine/axmol.dev.dist
