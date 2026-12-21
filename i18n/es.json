@@ -525,11 +525,11 @@
       "context": "html > body > nav.navbar > div.container > div#primary-nav > ul.navbar-nav > li.nav-item > a.nav-link"
     },
     "H134": {
-      "value": "Axmol Hub 1.0.0 llegará pronto",
+      "value": "Axmol Hub 1.0.0 ya está disponible",
       "context": "homepage > Axmol Hub announcement banner message"
     },
     "H135": {
-      "value": "Explora la vista previa de Axmol Hub",
+      "value": "Explorar Axmol Hub",
       "context": "homepage > Axmol Hub announcement banner link"
     },
     "H136": {
@@ -1839,8 +1839,8 @@
     "U143": "DESCARGAS",
     "U144": "Axmol Hub es la herramienta oficial que instala y gestiona versiones del motor, toolchains y objetivos de compilación.",
     "U147": "Axmol",
-    "U148": "Vista previa",
-    "U149": "Axmol Hub está en acceso anticipado: antes de la 1.0 puede haber imperfecciones y cambios que rompan la compatibilidad.",
+    "U148": "Estable",
+    "U149": "Axmol Hub 1.0.0 es la primera versión estable de la herramienta oficial complementaria que instala y gestiona versiones del motor, cadenas de herramientas y destinos de compilación.",
     "U152": {
       "value": "El instalador de Windows ya incluye el runtime de .NET",
       "context": "html > body > main > header > p.small"

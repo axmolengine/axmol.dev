@@ -525,11 +525,11 @@
       "context": "html > body > nav.navbar > div.container > div#primary-nav > ul.navbar-nav > li.nav-item > a.nav-link"
     },
     "H134": {
-      "value": "Axmol Hub 1.0.0 is coming",
+      "value": "Axmol Hub 1.0.0 is released",
       "context": "homepage > Axmol Hub announcement banner message"
     },
     "H135": {
-      "value": "Explore Axmol Hub preview",
+      "value": "Explore Axmol Hub",
       "context": "homepage > Axmol Hub announcement banner link"
     },
     "H136": {
@@ -1845,8 +1845,8 @@
     "U143": "DOWNLOADS",
     "U144": "Axmol Hub is the official companion tool that installs and manages engine releases, toolchains, and build targets.",
     "U147": "Axmol",
-    "U148": "Preview",
-    "U149": "Axmol Hub is in early access: expect rough edges and breaking changes before 1.0.",
+    "U148": "Stable",
+    "U149": "Axmol Hub 1.0.0 is the first stable release of the official companion tool that installs and manages engine releases, toolchains and build targets.",
     "U152": {
       "value": "Windows installer with the .NET runtime bundled",
       "context": "html > body > main > header > p.small"

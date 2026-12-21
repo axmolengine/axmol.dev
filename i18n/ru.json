@@ -525,11 +525,11 @@
       "context": "html > body > nav.navbar > div.container > div#primary-nav > ul.navbar-nav > li.nav-item > a.nav-link"
     },
     "H134": {
-      "value": "Axmol Hub 1.0.0 скоро выйдет",
+      "value": "Axmol Hub 1.0.0 вышла",
       "context": "homepage > Axmol Hub announcement banner message"
     },
     "H135": {
-      "value": "Посмотреть превью Axmol Hub",
+      "value": "Посмотреть Axmol Hub",
       "context": "homepage > Axmol Hub announcement banner link"
     },
     "H136": {
@@ -1839,8 +1839,8 @@
     "U143": "ЗАГРУЗКИ",
     "U144": "Axmol Hub — официальный инструмент для установки и управления версиями движка, toolchain и целями сборки.",
     "U147": "Axmol",
-    "U148": "Предварительная версия",
-    "U149": "Axmol Hub находится на стадии раннего доступа: до версии 1.0 возможны недоработки и несовместимые изменения.",
+    "U148": "Стабильная",
+    "U149": "Axmol Hub 1.0.0 — первый стабильный выпуск официального вспомогательного инструмента, который устанавливает версии движка, цепочки инструментов и цели сборки и управляет ими.",
     "U152": {
       "value": "Установщик для Windows уже включает среду .NET",
       "context": "html > body > main > header > p.small"

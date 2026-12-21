@@ -525,11 +525,11 @@
       "context": "html > body > nav.navbar > div.container > div#primary-nav > ul.navbar-nav > li.nav-item > a.nav-link"
     },
     "H134": {
-      "value": "Axmol Hub 1.0.0 がまもなく登場",
+      "value": "Axmol Hub 1.0.0 を正式リリース",
       "context": "homepage > Axmol Hub announcement banner message"
     },
     "H135": {
-      "value": "Axmol Hub のプレビューを見る",
+      "value": "Axmol Hub を見る",
       "context": "homepage > Axmol Hub announcement banner link"
     },
     "H136": {
@@ -1839,8 +1839,8 @@
     "U143": "ダウンロード",
     "U144": "Axmol Hub は、エンジンのリリース・ツールチェーン・ビルドターゲットをインストールして管理する公式コンパニオンツールです。",
     "U147": "Axmol",
-    "U148": "プレビュー版",
-    "U149": "Axmol Hub はアーリーアクセス版です。1.0 に向けて未完成な部分や破壊的な変更が含まれる可能性があります。",
+    "U148": "正式版",
+    "U149": "Axmol Hub 1.0.0 は、エンジンのバージョンやツールチェーン、ビルドターゲットをインストールして管理する公式コンパニオンツールの最初の正式リリースです。",
     "U152": {
       "value": "Windows インストーラーには .NET ランタイム同梱",
       "context": "html > body > main > header > p.small"
