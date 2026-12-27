@@ -26,8 +26,9 @@ Copy-Item (Join-Path $PSScriptRoot 'robots.txt') $site_dist
 Copy-Item (Join-Path $PSScriptRoot 'assets') $site_dist -Recurse -Force
 Copy-Item (Join-Path $PSScriptRoot 'versions') $site_dist -Recurse -Force
 
-# Netlify only reads _headers, and it must always be published: the /versions/*
-# rules below apply even when no wasm artifact is supplied.
+# Netlify and Cloudflare Pages both read _headers, and it must always be
+# published: the /versions and /hub/manifests rules apply even when no wasm
+# artifact is supplied.
 Copy-Item (Join-Path $PSScriptRoot '_headers') $site_dist
 
 # Resolve the newest public Hub release from GitHub's Atom feed. The release

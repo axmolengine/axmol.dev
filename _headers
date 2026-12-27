@@ -1,11 +1,14 @@
-/wasm/**/*
+# Consumed by both Netlify and Cloudflare Pages.
+# Cloudflare Pages allows only one splat (*) per rule, its splat crosses '/',
+# and duplicate headers across matching rules are comma-joined rather than
+# replaced, so keep all rules disjoint and use exact paths for single files.
+/wasm/*
   Access-Control-Allow-Origin: *
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Opener-Policy: same-origin
 
 # Release registry rewritten on every publish, so never cache it as immutable.
-# NOTE: '*' does not cross '/', so this rule does NOT match /versions/schema/v1.json.
-/versions/*.json
+/versions/index.json
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300, must-revalidate
 
@@ -14,6 +17,6 @@
   Cache-Control: public, max-age=300, must-revalidate
 
 # JSON Schema contract artifact; versioned filename, safe to cache longer.
-/versions/schema/*.json
+/versions/schema/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400
