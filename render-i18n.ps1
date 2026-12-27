@@ -99,6 +99,15 @@ foreach ($locale in $locales) {
   }
 }
 
+# The homepage Hub announcement banner carries the current Hub version, so every
+# locale must keep the {hubVersion} token; a hardcoded number would silently freeze.
+foreach ($locale in $locales) {
+  $hubBanner = [string]$dictionaries[$locale].home.H134.value
+  if ($hubBanner -notmatch '\{hubVersion\}') {
+    throw "i18n/$locale.json home.H134 is missing the {hubVersion} token: '$hubBanner'"
+  }
+}
+
 # Remove pages left behind by older builds. These routes now intentionally have
 # no generated page and return 404.
 foreach ($staleRoute in @('download', 'zh/download', 'ja/download', 'es/download', 'ru/download')) {
@@ -179,9 +188,11 @@ foreach ($locale in $locales) {
         } else {
           $text = [string]$entry
         }
-        # The only runtime-substituted token in dictionaries: bakes the exact LTS
-        # version into copy such as "Download {version} LTS".
+        # Runtime-substituted tokens in dictionaries: bake the exact LTS version
+        # into copy such as "Download {version} LTS", and the current Hub version
+        # into the homepage announcement banner.
         $text = $text.Replace('{version}', $latestLtsVersion)
+        $text = $text.Replace('{hubVersion}', $hubVersion)
         $replacement = [System.Net.WebUtility]::HtmlEncode($text)
       }
 

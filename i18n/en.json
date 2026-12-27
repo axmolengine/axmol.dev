@@ -493,7 +493,7 @@
       "context": "html > body > footer.border-top > div.container > div.row > div.col-md > div.text-body-secondary"
     },
     "H013": {
-      "value": "Netlify",
+      "value": "Cloudflare",
       "context": "html > body > footer.border-top > div.container > div.row > div.col-md > div.text-body-secondary > a"
     },
     "H003": {
@@ -525,7 +525,7 @@
       "context": "html > body > nav.navbar > div.container > div#primary-nav > ul.navbar-nav > li.nav-item > a.nav-link"
     },
     "H134": {
-      "value": "Axmol Hub 1.0.0 is released",
+      "value": "Axmol Hub {hubVersion} is released",
       "context": "homepage > Axmol Hub announcement banner message"
     },
     "H135": {
@@ -955,7 +955,7 @@
       "context": "html > body > footer.border-top > div.container > div.row > div.col-md > div.text-body-secondary"
     },
     "V011": {
-      "value": "Netlify",
+      "value": "Cloudflare",
       "context": "html > body > footer.border-top > div.container > div.row > div.col-md > div.text-body-secondary > a"
     },
     "V003": {
@@ -1601,7 +1601,7 @@
       "context": "html > body.sponsor-page > footer.border-top > div.container > div.row > div.col-md > div.text-body-secondary"
     },
     "P047": {
-      "value": "Netlify",
+      "value": "Cloudflare",
       "context": "html > body.sponsor-page > footer.border-top > div.container > div.row > div.col-md > div.text-body-secondary > a"
     },
     "P040": {
@@ -1734,7 +1734,7 @@
     "U107": "Source code on",
     "U108": "GitHub",
     "U109": "· Hosted on",
-    "U110": "Netlify",
+    "U110": "Cloudflare",
     "U111": ".",
     "U112": "Community",
     "U113": "GitHub Discussions",
